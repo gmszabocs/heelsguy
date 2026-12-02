@@ -4,19 +4,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151515"><title>HEELSGUY — Small heels. Big world.</title>
 <meta name="description" content="Follow HEELSGUY around the world. An independent street art project in 9 cities and 6 countries, with 18 artworks and original location photos. Small heels. Big world.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
+<!-- FAVICON HELYE: töltsd fel a saját ikonodat assets/favicon.svg néven.
+     Négyzetes SVG ajánlott. Más fájlnév/formátum esetén módosítsd a href/type mezőt. -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<!-- MEGOSZTÁSI KÉP HELYE: töltsd fel assets/megosztas.jpg néven (1200 × 630 px).
+     Az og:image és twitter:image mindig teljes, nyilvános HTTPS-képcím legyen.
+     Saját domainre költözéskor a canonical, og:url és mindkét képcím is frissítendő. -->
+<link rel="canonical" href="https://gmszabocs.github.io/heelsguy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HEELSGUY">
+<meta property="og:title" content="HEELSGUY — Small heels. Big world.">
+<meta property="og:description" content="One character. Out on the streets. Explore 18 artworks across 9 cities and 6 countries.">
+<meta property="og:url" content="https://gmszabocs.github.io/heelsguy/">
+<meta property="og:image" content="https://gmszabocs.github.io/heelsguy/assets/megosztas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HEELSGUY — Small heels. Big world.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEELSGUY — Small heels. Big world.">
+<meta name="twitter:description" content="One character. Out on the streets. Follow HEELSGUY around the world.">
+<meta name="twitter:image" content="https://gmszabocs.github.io/heelsguy/assets/megosztas.jpg">
+<meta name="twitter:image:alt" content="HEELSGUY — Small heels. Big world.">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
 <script defer src="assets/d3.min.js"></script><script defer src="assets/topojson.min.js"></script><script defer src="content.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#cities">Skip to cities</a>
-<header class="header"><a class="brand" href="./" aria-label="HEELSGUY home"><svg class="heel" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 53c11-1 18-9 22-22 4-12 9-20 21-21l8 5-7 39h-5l-1-24c-4 4-6 13-9 19-3 6-9 9-15 9H5z" fill="currentColor"/></svg>HEELSGUY<span class="brand-period">.</span></a><nav aria-label="Main navigation"><a class="nav-active" href="#world">World map</a><button id="character-open">The character <span>↗</span></button><a id="social-open" class="social-nav" href="https://www.instagram.com/heels.guy/" target="_blank" rel="noopener noreferrer">Follow along <span>↗</span></a></nav></header>
+<header class="header"><a class="brand" href="./" aria-label="HEELSGUY home">
+<!-- BAL FELSŐ LOGÓ HELYE: saját SVG feltöltése ide: assets/logo.svg
+     A megjelenítési méretet a style.css LOGÓ MÉRETE blokkja szabályozza.
+     Az SVG viewBox értéke maradjon meg, a logó teljes egésze látszik.
+     Amíg a fájl hiányzik, az eredeti HEELSGUY felirat jelenik meg. -->
+<img class="brand-logo" src="assets/logo.svg" alt="HEELSGUY" width="240" height="55"
+     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="brand-fallback" hidden><svg class="heel" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 53c11-1 18-9 22-22 4-12 9-20 21-21l8 5-7 39h-5l-1-24c-4 4-6 13-9 19-3 6-9 9-15 9H5z" fill="currentColor"/></svg>HEELSGUY<span class="brand-period">.</span></span>
+</a><nav aria-label="Main navigation"><a class="nav-active" href="#world">World map</a><button id="character-open">The character <span>↗</span></button><a id="social-open" class="social-nav" href="https://www.instagram.com/heels.guy/" target="_blank" rel="noopener noreferrer">Follow along <span>↗</span></a></nav></header>
 <main>
 <section class="atlas" id="world" aria-label="Street art world map">
 <aside class="intro"><div><p class="eyebrow">Street art without borders</p><h1>Small <span>heels.</span><br>Big world.</h1><p class="intro-text">One character. Out on the streets.<br>Follow the red heels around the world.</p></div><div class="character-wrap"><img src="assets/heelsguy.jpg" alt="HEELSGUY: a bespectacled face with black hair, red lips and a red high-heeled shoe" width="1200" height="1200"><span class="scribble">a little out of place. ↗</span></div><div class="stats"><div><strong id="art-total">18</strong><span>Artworks</span></div><div><strong id="city-total">9</strong><span>Cities</span></div><div><strong id="country-total">6</strong><span>Countries</span></div></div></aside>
 <div class="map-shell"><div class="map-top"><div class="map-title"><span class="live-dot"></span> The world is the gallery <span class="map-version">/ 001</span></div><button id="open-cities" class="map-directory" aria-label="Browse all cities">City index <span>↗</span></button></div>
 <div id="map" class="map" aria-label="Interactive world map. Use the plus and minus buttons to zoom, or choose a city below."><svg id="world-map" role="group" aria-label="World map with artwork locations"></svg><div class="map-message" id="map-message" role="status">Loading the world…</div><div class="map-caption" aria-hidden="true">NO BORDERS.<br>JUST DIFFERENT STREETS.</div></div>
 <div class="zoom-controls" role="group" aria-label="Map zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset to whole world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button></div>
-<div class="map-bottom"><div class="map-switch" role="group" aria-label="Map area"><button id="view-world" class="selected" aria-pressed="true">World</button><button id="view-europe" aria-pressed="false">Europe</button></div><p><span class="red-key"></span> Tap a number. Discover the story.</p></div>
+<div class="map-bottom"><div class="map-switch" role="group" aria-label="Map area"><button id="view-world" aria-pressed="false">World</button><button id="view-europe" class="selected" aria-pressed="true">Europe</button></div><p><span class="red-key"></span> Tap a number. Discover the story.</p></div>
 <div class="map-source"><span>City-level locations · numbers = artworks</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Map: Natural Earth</a></div>
 </div>
 </section>

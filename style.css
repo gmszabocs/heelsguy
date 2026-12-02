@@ -47,3 +47,14 @@
   .art-image-side>img{height:220px;max-height:220px}
   .city-name{font-size:22px}
 }
+
+
+/* LOGÓ MÉRETE – bal felső sarok, assets/logo.svg.
+   Az object-fit:contain megtartja az SVG arányait, nem vágja le.
+   Desktop: legfeljebb 240 × 55 px, mobilon fokozatosan kisebb. */
+.header .brand-logo{display:block;width:240px;height:55px;object-fit:contain;object-position:left center;flex-shrink:0}
+.header .brand-fallback{display:flex;align-items:center;gap:inherit}
+@media(min-width:1600px){.header .brand-logo{width:260px;height:60px}}
+@media(max-width:1100px){.header .brand-logo{width:220px;height:45px}}
+@media(max-width:760px){.header .brand-logo{width:190px;height:37px}}
+@media(max-width:390px){.header .brand-logo{width:165px;height:32px}}
