@@ -1,0 +1,64 @@
+HEELSGUY – INSTAGRAM-KÉPEKKEL FRISSÍTETT WEBOLDAL
+
+1. FELTÖLTÉS
+A ZIP teljes tartalmát másold a weboldalad könyvtárába. Az index.html,
+style.css, app.js, content.js és az assets mappa egy szinten maradjon.
+A meglévő fájlokat írd felül, az assets mappákat egyesítsd.
+Az assets/photos mappát is töltsd fel: itt van mind a 64 JPG.
+Frissítés után Ctrl+F5-tel töltsd újra az oldalt.
+
+A csomag önállóan működik, nem kell hozzá PHP, adatbázis vagy build.
+A térképhez HTTP/HTTPS-kiszolgálás szükséges. A számítógépen dupla
+kattintással megnyitott index.html esetén a böngésző blokkolhatja a térképet.
+
+2. TARTALOM
+18 alkotás, 64 kép, 9 város, 6 ország. A térképen és a városlistában
+a számok ALKOTÁSOKAT jelentenek. Egy alkotáshoz több kép tartozhat.
+Mind a 18 poszt helyszínfotói és a tiszta grafikája bekerült.
+A képek saját fájlok: a megjelenítéshez nem kell Instagram-bejelentkezés,
+és az oldal nem ideiglenes Instagram-képcímekre hivatkozik.
+
+A heelsguy_02 Felsőzsolcához, a heelsguy_11 Miskolchoz került a felhasználó
+megerősítése alapján. A korábbi Figueres helyszínt a posztban megadott
+Portlligat (Cadaqués) alapján Cadaquésre javítottuk.
+Minden térképi koordináta csak a város hozzávetőleges középpontját mutatja.
+
+A KEPEK_ES_HELYSZINEK.csv fájl tartalmazza a városokat, a képszámokat
+és az eredeti Instagram-posztok hivatkozásait.
+
+3. A GALÉRIA HASZNÁLATA
+Válassz várost a térképen vagy a városlistában.
+A kép alatti bélyegképekkel válthatsz az alkotás képei között.
+Az Artwork bélyegkép az eredeti grafikát mutatja.
+A bal/jobb nyílgombok a városhoz tartozó ALKOTÁSOK között lapoznak.
+A jobb oldali körökben az eredeti Instagram-alkotásszám szerepel.
+A billentyűzet bal/jobb nyila a fotók között lapoz; az alkotásválasztó
+gombokon állva, illetve Shift+nyíllal az alkotások között lépkedhetsz.
+Mobilon a fő képet oldalra húzva is válthatsz fotót.
+
+A View Instagram post az aktuális alkotás eredeti posztját nyitja meg.
+A Follow along a heels.guy profilra vezet.
+A Copy artwork link az aktuális alkotás és kiválasztott kép linkjét másolja.
+
+4. ÚJ KÉP VAGY ALKOTÁS
+A tartalmat a content.js fájlban szerkesztheted, UTF-8 kódolással.
+Minden város a cities listában szerepel, saját artworks listával.
+Egy alkotás media listája tartalmazza az összes hozzá tartozó képet.
+
+Új fotóhoz másold a fájlt az assets/photos mappába, majd add a media listához:
+  {
+    "src": "assets/photos/uj-kep.jpg",
+    "kind": "photo",
+    "label": "Photo 4",
+    "alt": "HEELSGUY in Miskolc — location photo 4"
+  }
+
+Tiszta grafikához a kind értéke artwork, a label pedig Artwork legyen.
+Az elsődleges kép az artwork image mezőjében is szerepel.
+Az id és aliases mezőket lehetőleg ne változtasd meg, mert megosztott
+hivatkozások hivatkozhatnak rájuk. Az összesítések automatikusan frissülnek.
+
+5. FORRÁSOK ÉS LICENCEK
+Képek: a heels.guy Instagram-profil 18 nyilvános bejegyzése.
+A térkép, a betűtípusok és a szükséges programkönyvtárak helyben vannak.
+A licencfájlok az assets mappában találhatók; ezeket őrizd meg.
